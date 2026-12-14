@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which Number Broke? | Errata Hunter</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f2a;--green:#00664f;--red:#ac401c;--line:#cfD5c9;--muted:#50615a;--paper:#faf9f1}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,90%);margin:auto;padding-bottom:50px}
+header,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:20px 0;border-bottom:1px solid var(--ink);font-size:14px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.035em}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:36px 0 40px}
+h1,h2,p{margin:0}
+h1,h2,.value{font-family:Baskerville,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(48px,6.4vw,82px)}
+em,.green{color:var(--green)}
+.hero p{font-size:18px;margin-top:10px}
+.scene{width:26%;flex:none}
+.workspace{display:grid;grid-template-columns:39% 1fr;gap:5%;border-top:1px solid var(--ink);padding-top:30px}
+h2{font-size:34px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #909e92;border-radius:7px;background:#fffef9;padding:10px;min-width:0}
+button,select{cursor:pointer}
+button{font-weight:600;font-size:15px}
+button:hover{background:#e4eee5}
+button.primary{background:var(--green);color:white;border:none;width:100%;padding:14px}
+.primary:hover{background:#004536}
+input::placeholder{color:var(--muted)}
+.link{color:var(--green);border:none;text-decoration:underline;text-underline-offset:4px;background:none;padding:10px 3px}
+textarea{display:block;resize:vertical;width:100%;font:21px/1.44 Georgia,serif;margin:15px 0 10px;padding:15px;caret-color:var(--green)}
+:focus-visible{outline:3px solid #c06c24;outline-offset:3px}
+::selection{background:#ffe099;color:#10261b}
+small,summary,.note{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;padding:10px 0}
+aside{margin-top:18px;padding-top:22px;border-top:1px solid var(--line)}
+aside p,.note{margin:9px 0 14px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:7px;margin-bottom:9px}
+.controls>*{width:100%}
+#presets{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#presets button{font-size:14px;padding:8px 11px;border-radius:24px}
+#presets [aria-pressed=true]{background:var(--ink);color:white}
+.red,[role=alert]{color:var(--red)}
+#chart{background:#e6eee3;padding:21px 24px;border-radius:10px;margin:16px 0 24px}
+.math{font-size:18px;font-weight:600;margin-bottom:16px}
+.track{height:12px;border-radius:2px;background:repeating-linear-gradient(90deg,#c5d2c3 0 1px,transparent 1px 5%);margin:4px 0 11px}
+.bar{height:100%;background:var(--green);border-radius:2px}
+.option{display:grid;grid-template-columns:1fr 1.55fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:15px 0}
+.option small{display:block;margin-top:4px}
+.value{font-size:28px;overflow-wrap:anywhere}
+.status{font-size:14px;font-weight:600;text-align:right}
+#verdict{margin:12px 0;font-weight:500}
+#result{scroll-margin:15px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){.workspace{grid-template-columns:42% 1fr;gap:4%}.option{grid-template-columns:1fr 1.45fr}.status{grid-column:2;text-align:left}.scene{width:23%}.hero p{font-size:16px}}
+@media(max-width:730px){main{max-width:540px}.workspace{display:block;padding-top:18px}.hero{padding:24px 0}.scene{display:none}h1{font-size:clamp(40px,10vw,56px)}h2{font-size:29px}.brand{font-size:17px}header{font-size:12px;padding:12px 0}textarea{font-size:18px;margin-top:8px}#result{margin-top:24px}#chart{padding:16px}.controls>*{padding:9px 5px}.value{font-size:25px}.hero p{margin-top:6px}}
+</style>
+<main>
+<header><div class="brand"><svg width="32" height="29" viewBox="0 0 32 29" fill="none" stroke="#00664f" stroke-width="4"><path d="M1 9h29M1 20h29"/><path stroke="#bc491e" d="M24 1 8 28"/></svg>Errata Hunter</div>Physics / Motion</header>
+<div class="hero">
+<div><h1>Which Number <em>Broke?</em></h1><p>Check a journey. See what could change. Use a second reading to decide.</p></div>
+<svg class="scene" viewBox="0 0 300 124" aria-hidden="true" fill="none" stroke="#183b31" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 100H296M20 108h55m150 0h55M49 114h87"/>
+<path d="M7 88Q70 30 126 83T290 57V99H7" fill="#e0e9d9" stroke="none"/>
+<circle cx="239" cy="32" r="21" fill="#f5bd66" stroke="none"/>
+<path d="M33 41h61M69 30h43M46 53h29M65 71h20"/>
+<g stroke-width="3"><circle cx="120" cy="75" r="24"/><circle cx="204" cy="75" r="24"/>
+<path d="M120 75l23-32 15 32h-38m38 0 32-32h-47l-5-10m-8 0h16m58 42-20-45h14q9 6 0 11" stroke="#00664f"/>
+<path d="M161 23l-18 12 25 13-10 25m0 0h8m-23-38 4 22-19 13h8" stroke-width="7"/>
+<path d="m147 30 20-14" stroke="#be4b22" stroke-width="16"/>
+<path d="m166 17 9 15 20-1" stroke-width="5"/>
+<circle cx="180" cy="9" r="7" fill="#183b31"/></g></svg></div>
+<div class="workspace">
+<div>
+<form id="problem">
+<div class="row"><h2><label for="story">The question</label></h2><button class="link" type="button" id="reset">Reset example</button></div>
+<textarea id="story" rows="4" maxlength="1500" spellcheck="false">A cyclist covers 6 km in 15 minutes at an average speed of 18 km/h. Do these numbers agree?</textarea>
+<button class="primary">Check the numbers</button>
+<details><summary>Which units can I use?</summary><small>Give one distance (mm, cm, m, km), one speed (m/s, km/h, mph) and one time (s, min, h). You can also write out the units. Use a decimal point and positive numbers.</small></details>
+<p role="alert" id="error"></p>
+</form>
+<aside id="evidence" hidden>
+<h2>Another clue</h2>
+<p>Try a sample reading or enter one from a separate source for the same trip. A calculated answer is not a new measurement.</p>
+<div id="presets"></div>
+<form id="reading">
+<div class="controls"><select id="kind" aria-label="Measured quantity"><option>Distance</option><option>Speed</option><option>Time</option></select><input id="amount" aria-label="Measured value" inputmode="decimal" placeholder="Value"><select id="unit" aria-label="Reading unit"></select></div>
+<div class="row"><button>Compare reading</button><button class="link" type="button" id="clear">Clear clue</button></div>
+<p role="alert" id="warning"></p>
+</form>
+</aside>
+</div>
+<section id="result" aria-live="polite" tabindex="-1"></section>
+</div>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const names = ['Distance','Speed','Time']
+const units = [{m:1,km:1000,cm:.01,mm:.001},{'m/s':1,'km/h':1/3.6,mph:.44704},{s:1,min:60,h:3600}]
+const example = $('story').value
+const format = n => String(Number(n.toPrecision(10)))
+const equal = (a,b) => Math.abs(a-b) <= Math.max(a,b)*1e-10
+function measurement(value,unit){
+  const kind = units.findIndex(group => Object.hasOwn(group,unit))
+  if(kind<0) throw Error('Check the units. Try 60 m, 3 m/s and 20 s.')
+  if(!(value>=1e-6 && value<=1e9)) throw Error('Use a value from 0.000001 to 1000000000 for each reading.')
+  return {kind,unit,value,si:value*units[kind][unit]}
+}
+function parse(text){
+  if(/[²³^]/.test(text)) throw Error("Use distance, average speed and time without powers.")
+  const clean = text.toLowerCase()
+    .replace(/\b(kilo|centi|milli)?met(?:re|er)s?\b/g,(_,prefix)=>prefix?prefix[0]+'m':'m')
+    .replace(/\bmiles?\b/g,'mi').replace(/\bh(?:ou)?rs?\b/g,'h')
+    .replace(/\bmin(?:ute)?s?\b/g,'min').replace(/\bsec(?:ond)?s?\b/g,'s')
+    .replace(/\s+per\s+|\s*\/\s*/g,'/').replace(/\bmi\/h\b|\bmph\b/g,'mph')
+    .replace(/\bkph\b/g,'km/h')
+  const found = []
+  const rest = clean.replace(/(?<![\w.])(\d*\.?\d+)\s*((?:km\/h|m\/s|mph|km|mm|cm|min|m|s|h))\b(?!\/)/g,(_,number,unit,offset)=>{
+    if(/[−+–—\-/]\s*$/.test(clean.slice(0,offset))) throw Error('Use one positive number per unit. Remove signs, ranges and fractions.')
+    const item = measurement(Number(number),unit)
+    if(found[item.kind]) throw Error('I found more than one '+names[item.kind].toLowerCase()+'. Keep just one for this trip.')
+    found[item.kind]=item
+    return ' '
+  })
+  if(/\d/.test(rest)) throw Error('Check for extra numbers or unknown units. Try 60 m, 3 m/s and 20 s.')
+  const missing = names.filter((_,i)=>!found[i])
+  if(missing.length) throw Error('Include '+missing.join(' and ').toLowerCase()+' with units.')
+  return found
+}
+function solve(items){
+  const [d,v,t]=items.map(x=>x.si)
+  const replacements=[v*t,d/t,d/v]
+  return {consistent:equal(d,v*t),replacements,
+    fits:clue=>items.map((_,i)=>!clue || equal(clue.si,i===clue.kind?replacements[i]:items[clue.kind].si))}
+}
+let items,clue
+const label = x => format(x.value)+' '+x.unit
+function render(){
+  const {consistent,replacements,fits}=solve(items)
+  const [d,v,t]=items.map(x=>x.si)
+  const possible=fits(clue)
+  const count=possible.filter(Boolean).length
+  const bars=[d,v*t].map((n,i)=>`<div class="row"><span>${i?'From speed × time':'Stated distance'}</span><b>${format(n)} m</b></div>
+  <div class="track"><div class="bar" style="width:${100*n/Math.max(d,v*t)}%;background:${i||consistent?'var(--green)':'var(--red)'}"></div></div>`).join('')
+  const converted=items.filter(x=>x.unit!==Object.keys(units[x.kind])[0]).map(x=>label(x)+" = "+format(x.si)+" "+Object.keys(units[x.kind])[0]).join(" · ")
+  let html=`<h2 class="${consistent?'green':'red'}">${consistent?'The numbers agree':'The distances differ'}</h2>
+  <div id="chart"><div style="margin-bottom:8px"><small>${converted}</small></div><p class="math">${format(v)} m/s × ${format(t)} s = ${format(v*t)} m</p>${bars}
+  <small>${consistent?'Distance equals average speed × time.':'The gap is '+format(Math.abs(d-v*t))+' m.'}</small></div>`
+  $('evidence').hidden=consistent
+  if(consistent){
+    html+='<p>No change is needed. The equation alone cannot confirm the measurements.</p>'
+  }else{
+    const calculations=[format(v)+' × '+format(t),format(d)+' ÷ '+format(t),format(d)+' ÷ '+format(v)]
+    const message=['No single change fits. Check the reading and the original figures.','Only the '+names[possible.indexOf(true)]?.toLowerCase()+' change fits this reading.','Two changes still fit. Check one of those quantities next.','Any one of these changes works. Keep the other two numbers fixed.'][count]
+    html+=`<h2>What could change?</h2><p id="verdict">${clue?'With '+label(clue)+' as evidence, '+message[0].toLowerCase()+message.slice(1):message}</p>`
+    html+=items.map((x,i)=>{
+      const next=replacements[i]/units[i][x.unit]
+      const shown=format(next)
+      return `<div class="option"><div><b>${names[i]}</b><small>Given ${label(x)}</small></div>
+        <div><div class="value">${Number(shown)===next?'':'≈ '}${shown} ${x.unit}</div><small>${calculations[i]} = ${format(replacements[i])} ${Object.keys(units[i])[0]}</small></div>
+        <span class="status ${possible[i]?'green':'red'}">${possible[i]?(clue?'Fits clue':'Possible'):'Ruled out'}</span></div>`
+    }).join('')
+    html+='<p class="note">Assume one incorrect value and an exact independent reading. A mismatch alone cannot tell you whether the question or the answer key is wrong.</p>'
+  }
+  $('result').innerHTML=html+'<small>Values are shown to at most ten significant figures.</small>'
+  for(const b of $('presets').children) b.setAttribute('aria-pressed',String(!!clue && b.dataset.reading===label(clue)))
+}
+function chooseUnits(){
+  $('unit').replaceChildren(...Object.keys(units[$('kind').selectedIndex]).map(u=>new Option(u,u)))
+}
+function compare(){
+  try{
+    if(!/^\d*\.?\d+$/.test($('amount').value.trim())) throw Error('Enter a positive number with a decimal point if needed.')
+    clue=measurement(Number($('amount').value),$('unit').value)
+    $('warning').textContent=''
+    render()
+    if(innerWidth<=730) $('verdict').scrollIntoView({block:'center'})
+  }catch(e){$('warning').textContent=e.message}
+}
+function clearClue(){
+  clue=null
+  $('amount').value=''
+  $('warning').textContent=''
+  render()
+}
+function check(){
+  $('error').textContent=''
+  try{
+    items=parse($('story').value)
+    $('presets').replaceChildren()
+    const speed=items[1]
+    const alternate=solve(items).replacements[1]/units[1][speed.unit]
+    for(const sample of [items[2],{...speed,value:alternate}]){
+      const value=format(sample.value)
+      if(!/^\d*\.?\d+$/.test(value)||Number(value)>1e9||Number(value)<1e-6||!equal(Number(value),sample.value)) continue
+      const b=document.createElement('button')
+      b.dataset.reading=label(sample)
+      b.textContent=(sample.kind===2?"Timer · ":"Speed log · ")+label(sample)
+      b.onclick=()=>{
+        $('kind').selectedIndex=sample.kind
+        chooseUnits()
+        $('unit').value=sample.unit
+        $('amount').value=value
+        compare()
+      }
+      $('presets').append(b)
+    }
+    $('kind').selectedIndex=0
+    chooseUnits()
+    clearClue()
+  }catch(e){
+    $('error').textContent=e.message
+    $('result').replaceChildren()
+    $('evidence').hidden=true
+  }
+}
+$('story').oninput=()=>{
+  $('error').textContent=''
+  $('result').replaceChildren()
+  $('evidence').hidden=true
+}
+$('kind').onchange=chooseUnits
+$('reading').oninput=()=>{if(clue){clue=null;render()} $('warning').textContent=''}
+$('problem').onsubmit=e=>{e.preventDefault();check();if(items && !$('error').textContent && innerWidth<=730) $('result').scrollIntoView()}
+$('reading').onsubmit=e=>{e.preventDefault();compare()}
+$('reset').onclick=()=>{$('story').value=example;check()}
+$('clear').onclick=clearClue
+check()
+</script>
+</html>
